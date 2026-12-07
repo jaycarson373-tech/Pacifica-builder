@@ -1,0 +1,6 @@
+# Local-only files never go to Vercel; set env in the Vercel project instead.
+.env*.local
+.env
+node_modules
+.next
+.vercel
