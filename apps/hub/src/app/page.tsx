@@ -116,7 +116,7 @@ export default function Home() {
           <ol className="space-y-5 md:pt-14">
             {[
               ["Approve", "Sign an approve_builder_code message in your wallet, with a max fee rate at or above our fee. One signature, no transaction."],
-              ["Trade", "Fathom puts the code inside the signed data of each market, limit, stop or TP/SL order it builds."],
+              ["Trade", "Fathom puts the code inside the signed data of each market or limit order it builds."],
               ["Attribute", "Pacifica filters trade history by builder code, so duels and the builder leaderboard only count fills made through Fathom."],
             ].map(([t, d], i) => (
               <li key={t} className="flex gap-4">

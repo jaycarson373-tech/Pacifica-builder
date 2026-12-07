@@ -4,9 +4,10 @@
  * Endpoint shapes: docs/pacifica-research.md. Base: https://api.pacifica.fi/api/v1
  * Never call these at build time: pages using them must be dynamic.
  */
+import { z } from "zod";
 import { getJson, hashSeed, n, rng, withFallback, type Sourced } from "./http";
 
-export const PACIFICA_API = process.env.PACIFICA_API_URL || "https://api.pacifica.fi/api/v1";
+export const PACIFICA_API = z.string().url().catch("https://api.pacifica.fi/api/v1").parse(process.env.PACIFICA_API_URL || undefined);
 
 interface Envelope<T> {
   success: boolean;
