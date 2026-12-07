@@ -87,7 +87,7 @@ Notes:
 | Venue | Endpoint | Interval | Status |
 |---|---|---|---|
 | Hyperliquid | `POST https://api.hyperliquid.xyz/info` `{type: "metaAndAssetCtxs"}`, `{type: "l2Book", coin}`, `{type: "fundingHistory", coin, startTime}` | 1h (rate is hourly) | Known public API; not called from this sandbox. |
-| Lighter | `GET https://mainnet.zklighter.elliot.ai/api/v1/funding-rates`, `/orderBookDetails`, `/orderBookOrders?market_id=&limit=`, `/fundings?market_id=&resolution=1h...` | Hourly funding, clamped to ±0.5%/h ([3p] docs.lighter.xyz/perpetual-futures/funding) | **Field names unverified** (from community SDKs). `/funding-rates` also returns other exchanges' rates. If its rate turns out to be 8h-normalized, set `LIGHTER_FUNDING_INTERVAL_HOURS=8`. `/fundings` params unverified. |
+| Lighter | `GET https://mainnet.zklighter.elliot.ai/api/v1/funding-rates`, `/orderBookDetails`, `/orderBookOrders?market_id=&limit=`, `/fundings?market_id=&resolution=1h...` | Hourly funding, clamped to ±0.5%/h ([3p] docs.lighter.xyz/perpetual-futures/funding) | **Verified live 2026-12-07:** `/funding-rates` returns every listed exchange's rate normalized to 8h (divide by 8 for hourly); `/orderBookDetails` has `mark_price`, OI in base units; `/fundings` returns `rate` as percent per hour with `direction` (side that pays). |
 
 ## 6. URLs the research could not open
 
@@ -105,3 +105,15 @@ are blocked for `curl` from the build sandbox.
 4. Does `/trades/history` accept `builder_code` as a filter, and does each row include `builder_code`?
 5. Op type string for `/orders/create_market` (we assume `create_market_order`).
 6. Jurisdiction restrictions: is Pacifica available to residents of Ontario / Canada?
+
+
+## Live verification (2026-12-07, via a browser on the owner's machine)
+- `GET /api/v1/info/prices`, `/book?symbol=` — field names match; `funding` is hourly (SOL 0.0000125 = Hyperliquid's base hourly rate).
+- `GET /api/v1/funding_rate/history?symbol=&limit=` — rows: `funding_rate`, `next_funding_rate`, `oracle_price`, `bid/ask_impact_price`, `created_at`; cursor paging (`next_cursor`, `has_more`).
+- `GET /api/v1/account?account=` — includes `taker_fee` 0.0004 and `maker_fee` 0.00015 at fee level 0.
+- `GET /api/v1/trades/history?account=&builder_code=` — **the builder_code filter works** (100 trades -> 13 for code `test`). Rows: `history_id`, `order_id`, `symbol`, `side` (open_long/close_long/...), `amount`, `price`, `entry_price`, `fee`, `pnl`, `event_type`, `cause`, `created_at`. Rows do not echo `builder_code`.
+- `GET /api/v1/builder/trades?builder_code=` — rows: `address`, `history_id` (same id as trades/history), `symbol`, `amount`, `price`, `builder_fee`, `created_at`.
+- `GET /api/v1/builder/overview` requires `account` (the builder's own account), not `builder_code`.
+- `GET /api/v1/leaderboard/builder_code?builder_code=` — per-trader `volume_1d/7d/30d/all_time`, `fees_*`, `address`, `username`.
+- `GET /api/v1/leaderboard` — `limit` must be 10, 100, 1000 or 5000.
+- Builder codes must be 3-16 alphanumeric characters (API validation message).

@@ -11,7 +11,7 @@ const num = (d: number) =>
     .transform((v) => (v === undefined || v === "" || !Number.isFinite(Number(v)) ? d : Number(v)));
 
 const Env = z.object({
-  BUILDER_CODE: z.string().regex(/^[A-Za-z0-9]{1,16}$/).default("FATHOM"),
+  BUILDER_CODE: z.string().regex(/^[A-Za-z0-9]{3,16}$/, "Pacifica builder codes are 3-16 alphanumeric characters").default("FATHOM"),
   BUILDER_FEE_RATE: num(0.0002),
   /** Execution is off unless this is exactly "true". Even then the route only returns a dry-run plan. */
   ARB_EXECUTION_ENABLED: bool,
@@ -23,7 +23,7 @@ const Env = z.object({
   HYPERLIQUID_TAKER_FEE: num(0.00045),
   LIGHTER_TAKER_FEE: num(0),
   /** Settlement interval of the rate Lighter's /funding-rates returns. Verify on first live run. */
-  LIGHTER_FUNDING_INTERVAL_HOURS: num(1),
+  LIGHTER_RATE_PERIOD_HOURS: num(8), // /funding-rates normalizes to 8h (verified live)
   HYPERLIQUID_API_URL: z.string().url().default("https://api.hyperliquid.xyz/info"),
   LIGHTER_API_URL: z.string().url().default("https://mainnet.zklighter.elliot.ai/api/v1"),
   SUITE_HUB_URL: z.string().optional(),

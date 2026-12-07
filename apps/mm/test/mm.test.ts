@@ -92,7 +92,7 @@ describe("signing", () => {
     const secret = bs58.encode(kp.secretKey);
     const data = limitOrderData({ symbol: "BTC", side: "bid", price: "100000", amount: "0.1", clientOrderId: "c1", builderCode: "FATHOM" });
     const h = { type: "create_order", timestamp: 1, expiry_window: 5000 };
-    const body = signRequest("ACCOUNT", secret, h, data);
+    const body = signRequest("ACCOUNT", secret, h, data) as ReturnType<typeof signRequest> & Record<string, unknown>;
     expect(body.agent_wallet).toBe(agentKeypair(secret).publicKey);
     expect(body.builder_code).toBe("FATHOM");
     expect(body.tif).toBe("ALO");

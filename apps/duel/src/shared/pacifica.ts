@@ -258,7 +258,7 @@ interface RawTrade {
 /**
  * Account trade history, optionally filtered to one builder code.
  * Pages with `cursor` until `has_more` is false or `maxPages` is hit.
- * The builder-program docs list `builder_code` as a filter on this endpoint (see research doc).
+ * The `builder_code` filter is VERIFIED live (2026-12-07): it returns exactly the fills routed through that code.
  */
 export async function fetchTradeHistory(
   account: string,

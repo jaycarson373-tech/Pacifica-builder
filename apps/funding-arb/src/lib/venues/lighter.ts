@@ -1,12 +1,12 @@
 import { demoBook, demoFundingHistory, DEMO_MARKETS, type FundingPoint, type Level } from "@/shared/pacifica";
 import { getJson, hashSeed, n, rng, withFallback, type Sourced } from "@/shared/http";
 import { env } from "../env";
-import { toHourly } from "../funding";
 import type { MarketSnapshot, OrderBook } from "../types";
 
-// Field names follow Lighter's public REST API as used by community SDKs (unverified here: the
-// sandbox blocks exchange APIs). LIGHTER_FUNDING_INTERVAL_HOURS lets you correct the interval
-// without a code change if /funding-rates turns out to return an 8h-normalized rate.
+// Field names and units VERIFIED against live responses on 2026-12-07:
+// - /funding-rates: rate is normalized to 8h for every exchange listed -> divide by LIGHTER_RATE_PERIOD_HOURS (default 8)
+// - /orderBookDetails: mark_price (string), open_interest in base units
+// - /fundings: rate is PERCENT per hour, unsigned, with `direction` = side that pays
 
 interface FundingRate {
   market_id: number;
@@ -17,6 +17,7 @@ interface FundingRate {
 interface Detail {
   market_id: number;
   symbol: string;
+  mark_price?: string | number;
   last_trade_price: string | number;
   open_interest: string | number;
   daily_quote_token_volume: string | number;
@@ -26,7 +27,6 @@ const marketIds = new Map<string, number>();
 
 export function demoLighterMarkets(): MarketSnapshot[] {
   const r = rng(hashSeed("lighter") ^ Math.floor(Date.now() / 60_000));
-  const interval = env().LIGHTER_FUNDING_INTERVAL_HOURS;
   return Object.entries(DEMO_MARKETS)
     .filter(([s]) => !["FARTCOIN", "AVAX"].includes(s))
     .map(([symbol, px]) => ({
@@ -34,7 +34,7 @@ export function demoLighterMarkets(): MarketSnapshot[] {
       symbol,
       markPx: px * (1 + (r() - 0.5) * 0.003),
       fundingHourly: (r() - 0.5) * 0.00009,
-      fundingIntervalHours: interval,
+      fundingIntervalHours: 1,
       openInterestUsd: 5e6 + r() * 2e8,
       volume24hUsd: 2e7 + r() * 8e8,
       ts: Date.now(),
@@ -49,19 +49,21 @@ export async function lighterMarkets(): Promise<Sourced<MarketSnapshot[]>> {
       getJson<{ order_book_details: Detail[] }>(`${e.LIGHTER_API_URL}/orderBookDetails`, { revalidate: 30 }),
     ]);
     // The endpoint also echoes other exchanges' rates; keep Lighter's own.
-    const rates = new Map(fr.funding_rates.filter((r) => r.exchange === "lighter").map((r) => [r.market_id, n(r.rate)]));
+    // VERIFIED 2026-12-07 against live data: these rates are normalized to 8 HOURS (the hyperliquid row read 0.0001
+    // while Hyperliquid's own hourly funding was 0.0000125). Lighter settles hourly, so divide by LIGHTER_RATE_PERIOD_HOURS (8).
+    const rates = new Map(fr.funding_rates.filter((r) => r.exchange === "lighter").map((r) => [r.market_id, n(r.rate) / e.LIGHTER_RATE_PERIOD_HOURS]));
     const ts = Date.now();
     return det.order_book_details
       .filter((d) => rates.has(d.market_id))
       .map((d): MarketSnapshot => {
         marketIds.set(d.symbol.toUpperCase(), d.market_id);
-        const px = n(d.last_trade_price);
+        const px = Number.isFinite(n(d.mark_price)) ? n(d.mark_price) : n(d.last_trade_price);
         return {
           venue: "lighter",
           symbol: d.symbol.toUpperCase(),
           markPx: px,
-          fundingHourly: toHourly(rates.get(d.market_id)!, e.LIGHTER_FUNDING_INTERVAL_HOURS),
-          fundingIntervalHours: e.LIGHTER_FUNDING_INTERVAL_HOURS,
+          fundingHourly: rates.get(d.market_id)!,
+          fundingIntervalHours: 1, // Lighter settles every hour
           openInterestUsd: n(d.open_interest) * px,
           volume24hUsd: n(d.daily_quote_token_volume),
           ts,
@@ -93,7 +95,8 @@ export async function lighterBook(symbol: string, markPx?: number): Promise<Sour
 
 interface LighterFunding {
   timestamp: number;
-  rate: string | number;
+  rate: string | number; // PERCENT per hour, unsigned (verified live: "0.0012" = 0.0012%/h)
+  direction?: "long" | "short"; // side that pays
 }
 
 export async function lighterFunding(symbol: string, hours: number): Promise<Sourced<FundingPoint[]>> {
@@ -109,7 +112,7 @@ export async function lighterFunding(symbol: string, hours: number): Promise<Sou
       );
       return r.fundings.map((f) => ({
         ts: f.timestamp < 1e12 ? f.timestamp * 1000 : f.timestamp,
-        rate: toHourly(n(f.rate), e.LIGHTER_FUNDING_INTERVAL_HOURS),
+        rate: (n(f.rate) / 100) * (f.direction === "short" ? -1 : 1), // longs pay = positive funding
       }));
     },
     () => demoFundingHistory(symbol, hours, 0.000004, "lighter"),

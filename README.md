@@ -30,7 +30,7 @@ default build command. Node 20+.
 | `fathom-hub` | `apps/hub` | none | `BUILDER_CODE`, `BUILDER_FEE_RATE`, `REPO_URL`, `SUITE_*_URL` |
 | `fathom-duel` | `apps/duel` | none | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `BUILDER_CODE`, `BUILDER_FEE_RATE`, `BUILDER_MAX_FEE_RATE`, `DUEL_TRADE_TICKET_ENABLED`, `MIN_DUEL_VOLUME_USD`, `DUEL_TOKEN_MINT`, `DUEL_TOKEN_SYMBOL`, `HELIUS_API_KEY`, `HOLDER_BONUS_TIERS`, `IP_HASH_SALT`, `SUITE_*_URL` (`DUEL_STAKES_ENABLED` stays false) |
 | `fathom-mm` | `apps/mm` | none | `TV_WEBHOOK_SECRET`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `AGENT_KEY_ENCRYPTION_SECRET`, `LIVE_TRADING`, `PACIFICA_MAKER_FEE`, `PACIFICA_TAKER_FEE`, `FSVZO_STALE_BARS`, `BUILDER_*`, `SUITE_*_URL` |
-| `fathom-carry` | `apps/funding-arb` | none | `ARB_EXECUTION_ENABLED`, `HOLD_HOURS`, `DEFAULT_NOTIONAL_USD`, `MIN_NET_APR`, `POINTS_MAX_COST_APR`, venue fees, `LIGHTER_FUNDING_INTERVAL_HOURS`, API URL overrides, `BUILDER_*`, `SUITE_*_URL` |
+| `fathom-carry` | `apps/funding-arb` | none | `ARB_EXECUTION_ENABLED`, `HOLD_HOURS`, `DEFAULT_NOTIONAL_USD`, `MIN_NET_APR`, `POINTS_MAX_COST_APR`, venue fees, `LIGHTER_RATE_PERIOD_HOURS`, API URL overrides, `BUILDER_*`, `SUITE_*_URL` |
 
 Set the same four links in every project so the suite nav works:
 `SUITE_HUB_URL`, `SUITE_DUEL_URL`, `SUITE_MM_URL`, `SUITE_CARRY_URL`. Each app's `.env.example` lists every
