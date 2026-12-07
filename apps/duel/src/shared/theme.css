@@ -1,0 +1,140 @@
+/*
+ * Fathom suite tokens. Shared by every app (copied by scripts/sync-shared.mjs).
+ * Idea: a nautical chart. Pale sea-chart paper, navy ink, port red / starboard
+ * green for the two sides of anything, signal amber for warnings and the maker.
+ */
+@theme {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #eef3ef;
+  --color-surface: #ffffff;
+  --color-ink: #102a43;
+  --color-ink-2: #4a5f73;
+  --color-ink-3: #7b8c9b;
+  --color-shoal: #d3e2dc;
+  --color-shoal-2: #e3ece8;
+  --color-port: #c8372d;
+  --color-starboard: #1f7a5a;
+  --color-signal: #e9a92b;
+  --color-sea: #0a78b5;
+
+  /* chart series (validated with the dataviz palette checker against white) */
+  --color-v-pacifica: #0a78b5;
+  --color-v-hyperliquid: #c7801a;
+  --color-v-lighter: #a23c97;
+
+  --radius-panel: 6px;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  line-height: 1.5;
+}
+
+/* Expanded display cut: the one loud typographic move in the suite. */
+.display {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+.condensed {
+  font-stretch: 75%;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sea);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-shoal);
+  border-radius: var(--radius-panel);
+}
+
+.field {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-shoal);
+  border-radius: 4px;
+  padding: 0.5rem 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+.field:focus {
+  border-color: var(--color-sea);
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-sea) 25%, transparent);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 4px;
+  padding: 0.55rem 0.95rem;
+  font-weight: 650;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  transition: background-color 120ms ease;
+}
+.btn:hover {
+  background: #1d4064;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-quiet {
+  background: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-shoal);
+}
+.btn-quiet:hover {
+  background: var(--color-shoal-2);
+}
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+table.data th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--color-ink-2);
+  font-size: 0.8125rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-shoal);
+  white-space: nowrap;
+}
+table.data td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--color-shoal-2);
+  white-space: nowrap;
+}
+table.data td.r,
+table.data th.r {
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

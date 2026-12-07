@@ -114,8 +114,8 @@ export function SuiteFooter({ builderCode, links }: { builderCode: string; links
     <footer className="mt-20 border-t border-shoal">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-ink-2 sm:flex-row sm:items-center sm:px-6">
         <p>
-          Orders placed through Fathom carry builder code{" "}
-          <code className="rounded bg-shoal-2 px-1.5 py-0.5 font-semibold text-ink">{builderCode}</code> on Pacifica.
+          Orders sent from Fathom include Pacifica builder code{" "}
+          <span className="rounded bg-shoal-2 px-1.5 py-0.5 font-semibold text-ink">{builderCode}</span>.
           Not affiliated with Pacifica. Not financial advice.
         </p>
         <a className="sm:ml-auto underline underline-offset-4 hover:text-ink" href={links.hub}>
