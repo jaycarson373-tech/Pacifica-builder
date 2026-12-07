@@ -100,7 +100,7 @@ export default async function DuelPage({ params, searchParams }: Props) {
           opened before the duel do not count; positions still open are marked to the current mark price.
         </p>
         <p>
-          <strong className="text-ink">How to trade.</strong> Use the <a className="underline" href="/trade">Fathom trade ticket</a>, which signs your orders with the builder code. Orders
+          <strong className="text-ink">How to trade.</strong> Use the <a className="underline" href="/trade">PvP trade ticket</a>, which signs your orders with the builder code. Orders
           placed elsewhere without the code are ignored.
         </p>
         <p>

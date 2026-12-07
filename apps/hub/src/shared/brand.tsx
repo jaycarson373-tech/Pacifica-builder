@@ -10,11 +10,12 @@ export interface SuiteLinks {
   carry: string;
 }
 
+/** Internal ids (duel, mm, carry) stay as they are; these are the names users see. */
 export const PRODUCT_NAMES: Record<SuiteApp, string> = {
-  hub: "Fathom",
-  duel: "Duel",
-  mm: "Maker",
-  carry: "Carry",
+  hub: "Built on Pacifica",
+  duel: "PvP",
+  mm: "Wave Finance",
+  carry: "Motion xyz",
 };
 
 /** Default local ports: hub 3000, duel 3001, mm 3002, funding-arb 3003. */
@@ -27,17 +28,6 @@ export function suiteLinks(env: Record<string, string | undefined> = process.env
   };
 }
 
-/** Lead-line mark: a sounding line with fathom ticks and a lead weight. Our own mark, not Pacifica's. */
-export function Mark({ size = 24, className = "" }: { size?: number; className?: string }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" className={className}>
-      <path d="M12 1.5v13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M9.5 4.5h5M10.5 8h3M9.5 11.5h5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-      <path d="M9.6 15h4.8l1.6 7H8z" fill="currentColor" />
-    </svg>
-  );
-}
-
 export function SuiteHeader({ current, links, right }: { current: SuiteApp; links: SuiteLinks; right?: ReactNode }) {
   const items: { id: SuiteApp; href: string }[] = [
     { id: "duel", href: links.duel },
@@ -47,14 +37,15 @@ export function SuiteHeader({ current, links, right }: { current: SuiteApp; link
   return (
     <header className="border-b border-shoal bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75 sticky top-0 z-20">
       <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:px-6">
-        <a href={links.hub} className="flex items-center gap-2 text-ink">
-          <Mark size={22} />
-          <span className="display text-[1.05rem] leading-none">Fathom</span>
-          {current !== "hub" && (
-            <span className="text-ink-2 font-semibold">{PRODUCT_NAMES[current]}</span>
-          )}
+        <a href={links[current]} className="display text-[1.05rem] leading-none text-ink">
+          {PRODUCT_NAMES[current]}
         </a>
-        <nav aria-label="Fathom suite" className="ml-auto flex items-center gap-1 text-sm">
+        <nav aria-label="Apps" className="ml-auto flex items-center gap-1 text-sm">
+          {current !== "hub" && (
+            <a href={links.hub} className="rounded px-2.5 py-1.5 font-medium text-ink-2 hover:text-ink hover:bg-shoal-2">
+              All tools
+            </a>
+          )}
           {items.map((it) => (
             <a
               key={it.id}
@@ -109,18 +100,26 @@ export function SourceBadge({ live, reason, label }: { live: boolean; reason?: s
   return live ? <LiveBadge label={label} /> : <DemoBadge reason={reason} />;
 }
 
-export function SuiteFooter({ builderCode, links }: { builderCode: string; links: SuiteLinks }) {
+export function SuiteFooter({ current, builderCode, links }: { current: SuiteApp; builderCode?: string; links: SuiteLinks }) {
   return (
     <footer className="mt-20 border-t border-shoal">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-ink-2 sm:flex-row sm:items-center sm:px-6">
         <p>
-          Orders sent from Fathom include Pacifica builder code{" "}
-          <span className="rounded bg-shoal-2 px-1.5 py-0.5 font-semibold text-ink">{builderCode}</span>.
+          {builderCode ? (
+            <>
+              Orders sent from {PRODUCT_NAMES[current]} include Pacifica builder code{" "}
+              <span className="rounded bg-shoal-2 px-1.5 py-0.5 font-semibold text-ink">{builderCode}</span>.
+            </>
+          ) : (
+            <>Each app puts its own Pacifica builder code inside the signed data of every order it builds.</>
+          )}{" "}
           Not affiliated with Pacifica. Not financial advice.
         </p>
-        <a className="sm:ml-auto underline underline-offset-4 hover:text-ink" href={links.hub}>
-          About the suite
-        </a>
+        {current !== "hub" && (
+          <a className="sm:ml-auto underline underline-offset-4 hover:text-ink" href={links.hub}>
+            All tools
+          </a>
+        )}
       </div>
     </footer>
   );

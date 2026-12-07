@@ -1,7 +1,7 @@
-# Fathom Carry: cross-venue funding arbitrage with a Pacifica leg
+# Motion xyz: cross-venue funding arbitrage with a Pacifica leg
 
-**Live app:** `SUITE_CARRY_URL` (Vercel project `fathom-carry`, root `apps/funding-arb`)
-**Builder code:** `FATHOM`
+**Live app:** `SUITE_CARRY_URL` (Vercel project `motion-xyz`, root `apps/funding-arb`)
+**Builder code:** `MOTION` (placeholder until Pacifica confirms one shared code or one per app; set with `BUILDER_CODE`)
 
 ## Problem
 
@@ -28,7 +28,7 @@ are profitable.
 
 ## How the builder code is used
 
-- The Pacifica leg of any pair is the leg Fathom would route, and it is always built with `builder_code`
+- The Pacifica leg of any pair is the leg Motion xyz would route, and it is always built with `builder_code`
   (see `/api/execute`). Execution is disabled by default (`ARB_EXECUTION_ENABLED=false` returns 403; true
   returns a dry-run leg plan only; a real executor must write an idempotent audit row before either leg).
 - Our builder fee is added to Pacifica's taker fee in every cost and APR figure, so the attribution cost is

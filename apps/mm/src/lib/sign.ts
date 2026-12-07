@@ -57,7 +57,7 @@ export interface LimitOrderInput {
   builderCode: string;
 }
 
-/** Limit order data. Refuses to build without a builder code: every Maker order is attributed. */
+/** Limit order data. Refuses to build without a builder code: every Wave Finance order is attributed. */
 export function limitOrderData(o: LimitOrderInput) {
   if (!/^[A-Za-z0-9]{1,16}$/.test(o.builderCode ?? "")) throw new Error("Refusing to build an order without a valid builder code");
   return {

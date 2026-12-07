@@ -12,7 +12,7 @@ const row = (key: string) => ({
   side: "bid" as const,
   amount: "0.001",
   price: null,
-  builder_code: "FATHOM",
+  builder_code: "PVP",
   mode: "live" as const,
   status: "pending" as const,
 });

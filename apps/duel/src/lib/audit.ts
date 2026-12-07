@@ -2,7 +2,7 @@ import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { env, hasSupabase } from "./env";
 
-/** Same shape and table (public.order_audit) as Fathom Maker, so one audit trail covers the suite. */
+/** Same shape and table (public.order_audit) as Wave Finance, so one audit trail covers both apps. */
 export interface AuditRow {
   idempotency_key: string;
   account: string;

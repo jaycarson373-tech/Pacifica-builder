@@ -32,7 +32,7 @@ export function Chrome({ children, active }: { children: React.ReactNode; active
         </div>
       </nav>
       <main className="mx-auto max-w-6xl px-4 sm:px-6">{children}</main>
-      <SuiteFooter builderCode={env().BUILDER_CODE} links={links} />
+      <SuiteFooter current="duel" builderCode={env().BUILDER_CODE} links={links} />
     </>
   );
 }

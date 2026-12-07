@@ -90,11 +90,11 @@ describe("signing", () => {
   it("signs with an agent key and the signature verifies", () => {
     const kp = nacl.sign.keyPair();
     const secret = bs58.encode(kp.secretKey);
-    const data = limitOrderData({ symbol: "BTC", side: "bid", price: "100000", amount: "0.1", clientOrderId: "c1", builderCode: "FATHOM" });
+    const data = limitOrderData({ symbol: "BTC", side: "bid", price: "100000", amount: "0.1", clientOrderId: "c1", builderCode: "WAVE" });
     const h = { type: "create_order", timestamp: 1, expiry_window: 5000 };
     const body = signRequest("ACCOUNT", secret, h, data) as ReturnType<typeof signRequest> & Record<string, unknown>;
     expect(body.agent_wallet).toBe(agentKeypair(secret).publicKey);
-    expect(body.builder_code).toBe("FATHOM");
+    expect(body.builder_code).toBe("WAVE");
     expect(body.tif).toBe("ALO");
     const ok = nacl.sign.detached.verify(new TextEncoder().encode(message(h, data)), bs58.decode(body.signature), kp.publicKey);
     expect(ok).toBe(true);

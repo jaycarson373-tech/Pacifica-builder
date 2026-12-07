@@ -1,7 +1,7 @@
-# Fathom Duel: PvP perps duels on Pacifica
+# PvP: head-to-head perps duels on Pacifica
 
-**Live app:** `SUITE_DUEL_URL` (Vercel project `fathom-duel`, root `apps/duel`)
-**Builder code:** `FATHOM` (configurable with `BUILDER_CODE`)
+**Live app:** `SUITE_DUEL_URL` (Vercel project `pvp`, root `apps/duel`)
+**Builder code:** `PVP` (placeholder until Pacifica confirms one shared code or one per app; set with `BUILDER_CODE`)
 
 ## Problem
 
@@ -30,7 +30,7 @@ on Pacifica, and a naive version is easy to game (self-duels, two accounts tradi
 
 ## How the builder code is used
 
-1. **Approve:** the Duel trade ticket asks the user's wallet (Phantom, Solflare, Backpack) to sign
+1. **Approve:** the PvP trade ticket asks the user's wallet (Phantom, Solflare, Backpack) to sign
    `approve_builder_code` with our code and a max fee rate (`BUILDER_MAX_FEE_RATE`).
 2. **Trade:** the ticket builds `create_market_order` requests with `builder_code` inside the signed `data`,
    the wallet signs the sorted compact JSON, and a thin relay forwards it. The relay refuses any order whose

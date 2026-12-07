@@ -45,7 +45,7 @@ export function MakerConsole(props: { symbols: string[]; initialRows: MatrixRow[
 
   useEffect(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem("fathom-mm") ?? "null");
+      const saved = JSON.parse(localStorage.getItem("wave-finance") ?? "null");
       if (saved?.p) setP({ ...DEFAULT_PARAMS, ...saved.p });
       if (saved?.symbol) setSymbol(saved.symbol);
     } catch {
@@ -55,7 +55,7 @@ export function MakerConsole(props: { symbols: string[]; initialRows: MatrixRow[
 
   const run = useCallback(async () => {
     setBusy(true);
-    localStorage.setItem("fathom-mm", JSON.stringify({ p, symbol }));
+    localStorage.setItem("wave-finance", JSON.stringify({ p, symbol }));
     const r = await fetch("/api/sim", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ symbol, minutes, params: p, fsvzoScore: score }) });
     setSim(await r.json());
     setBusy(false);

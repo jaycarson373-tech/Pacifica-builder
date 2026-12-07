@@ -98,7 +98,7 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
           </div>
         </section>
       </main>
-      <SuiteFooter builderCode={e.BUILDER_CODE} links={links} />
+      <SuiteFooter current="carry" builderCode={e.BUILDER_CODE} links={links} />
     </>
   );
 }

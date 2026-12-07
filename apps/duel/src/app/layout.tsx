@@ -3,8 +3,8 @@ import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Fathom Carry: funding spreads across Pacifica, Hyperliquid and Lighter",
-  description: "Per-hour normalized funding spreads with fees, spread and slippage priced in. Net APR, breakeven hours and points mode for Pacifica legs.",
+  title: "PvP: head-to-head perps duels on Pacifica",
+  description: "Challenge another trader to a 24-hour, 3-day or 7-day perps duel on Pacifica. Scored server-side by ROI from builder-code fills. Free to enter.",
 };
 
 export const viewport: Viewport = { themeColor: "#eef3ef" };

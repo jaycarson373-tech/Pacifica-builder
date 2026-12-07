@@ -1,4 +1,4 @@
-# Duel: legal checklist (Ontario / Canada)
+# PvP: legal checklist (Ontario / Canada)
 
 Prepared 2026-12-06 as a research checklist for the owner, who is based in Ontario. **This is not legal
 advice.** It summarizes public sources so a lawyer can be briefed quickly. Do not enable paid entry,
@@ -43,7 +43,7 @@ stakes, or cash-value prizes without written advice from Canadian gaming counsel
 
 ## Features in this repo that need counsel's view before any prize has cash value
 
-- [ ] **Builder fee as consideration.** Duel only counts orders sent with our builder code, and the builder
+- [ ] **Builder fee as consideration.** PvP only counts orders sent with our builder code, and the builder
       earns a fee on those orders. If a prize is offered, a regulator could argue players pay (through fees we
       receive) for the chance to win. Possible mitigations: zero builder fee on duel orders (`BUILDER_FEE_RATE=0`
       for the duel ticket), or prizes not tied to fee-bearing activity. Ask counsel.

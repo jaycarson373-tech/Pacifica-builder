@@ -1,7 +1,7 @@
-# Fathom Maker: market maker and AI-assisted quoting for Pacifica
+# Wave Finance: market maker and AI-assisted quoting for Pacifica
 
-**Live app:** `SUITE_MM_URL` (Vercel project `fathom-mm`, root `apps/mm`)
-**Builder code:** `FATHOM`
+**Live app:** `SUITE_MM_URL` (Vercel project `wave-finance`, root `apps/mm`)
+**Builder code:** `WAVE` (placeholder until Pacifica confirms one shared code or one per app; set with `BUILDER_CODE`)
 
 ## Problem
 

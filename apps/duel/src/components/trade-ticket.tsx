@@ -79,7 +79,7 @@ export function TradeTicket({ builderCode, maxFeeRate, enabled, symbols }: { bui
               Connect wallet
             </button>
           )}
-          <p className="mt-3 text-xs text-ink-2">Your wallet signs a message; no transaction, no gas. Fathom never sees your private key.</p>
+          <p className="mt-3 text-xs text-ink-2">Your wallet signs a message; no transaction, no gas. PvP never sees your private key.</p>
         </section>
 
         <section className="panel p-5" aria-labelledby="a">

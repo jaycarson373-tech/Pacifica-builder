@@ -3,7 +3,7 @@ import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Fathom Carry: funding spreads across Pacifica, Hyperliquid and Lighter",
+  title: "Motion xyz: funding spreads across Pacifica, Hyperliquid and Lighter",
   description: "Per-hour normalized funding spreads with fees, spread and slippage priced in. Net APR, breakeven hours and points mode for Pacifica legs.",
 };
 

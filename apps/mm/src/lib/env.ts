@@ -11,7 +11,7 @@ const num = (d: number) =>
     .transform((v) => (v === undefined || v === "" || !Number.isFinite(Number(v)) ? d : Number(v)));
 
 const Env = z.object({
-  BUILDER_CODE: z.string().regex(/^[A-Za-z0-9]{3,16}$/, "Pacifica builder codes are 3-16 alphanumeric characters").default("FATHOM"),
+  BUILDER_CODE: z.string().regex(/^[A-Za-z0-9]{3,16}$/, "Pacifica builder codes are 3-16 alphanumeric characters").default("WAVE"),
   BUILDER_FEE_RATE: num(0.0002),
   /** Live orders are only sent when this is exactly "true". Default: dry-run previews. */
   LIVE_TRADING: bool,

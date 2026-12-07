@@ -3,8 +3,8 @@ import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Fathom: trading tools that route through Pacifica",
-  description: "PvP duels, a market maker with a paper simulator, and a cross-venue funding scanner. Every order carries one Pacifica builder code.",
+  title: "PvP, Wave Finance and Motion xyz: trading tools built on Pacifica",
+  description: "PvP perps duels, Wave Finance market making with a paper simulator, and Motion xyz cross-venue funding spreads. Each app attaches its own Pacifica builder code.",
 };
 
 export const viewport: Viewport = { themeColor: "#eef3ef" };

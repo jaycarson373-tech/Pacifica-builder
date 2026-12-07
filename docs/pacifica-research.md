@@ -1,6 +1,6 @@
 # Pacifica research notes
 
-Compiled 2026-12-06 for the Fathom builder suite. Every claim has a source and the date it was read.
+Compiled 2026-12-06 for the PvP, Wave Finance and Motion xyz builder entries. Every claim has a source and the date it was read.
 **Unverified** marks anything not confirmed from a primary source, or that could not be tested live
 (this build sandbox blocks `api.pacifica.fi` and the other exchange APIs, so no endpoint was called).
 
@@ -35,7 +35,7 @@ Base URL `https://api.pacifica.fi/api/v1` (testnet `https://test-api.pacifica.fi
 | Builder overview | `GET /builder/overview?account=` | **Response fields undocumented publicly. Unverified.** |
 | Builder trades | `GET /builder/trades?builder_code=` | **Response fields undocumented. Unverified.** |
 | Builder leaderboard | `GET /leaderboard/builder_code?builder_code=` | **Response fields undocumented. Unverified.** |
-| User trades by code | `GET /trades/history?account=&builder_code=` | Listed on the builder page. The trade-history reference page does **not** list `builder_code` as a param; Duel sends it and also drops any row that states a different code. |
+| User trades by code | `GET /trades/history?account=&builder_code=` | Listed on the builder page. The trade-history reference page does **not** list `builder_code` as a param; PvP sends it and also drops any row that states a different code. |
 
 Rules ([docs] builder-program, read 2026-12-06):
 - Codes are alphanumeric, max 16 chars. Errors: 400 bad format, 403 not approved or `max_fee_rate` too low, 404 unknown code.
@@ -76,13 +76,13 @@ Implemented in `apps/duel/src/lib/pacifica-sign.ts` (wallet signs in browser) an
 | Equity history | `GET /portfolio?account=&time_range=7d` | `{account_equity, pnl, timestamp}` | [docs] get-account-equity-history |
 
 Notes:
-- **Funding interval is 1 hour.** Rate sampled every 5 s; the UI shows a TWAP of the next 1h rate ([mirror] mintlify platform/funding-rates). Carry treats `funding` as hourly.
-- **Trade-history doc inconsistencies** (read 2026-12-06): the table describes `price` as "current price" and `entry_price` as "price at which the trade executed", but the worked example (`close_short`, amount 0.1, price 1.1904, entry 1.176247, pnl -0.001415) only reconciles if `price` is the fill price and `entry_price` the position's average entry. The event_type table also swaps maker/taker in one place, and the example URL points at `/positions/history`. Duel uses `price` as the fill price and recomputes PnL itself.
-- Whether `pnl` is net of `fee` is **unverified**; Duel recomputes realized PnL from fills and subtracts `fee` once.
+- **Funding interval is 1 hour.** Rate sampled every 5 s; the UI shows a TWAP of the next 1h rate ([mirror] mintlify platform/funding-rates). Motion xyz treats `funding` as hourly.
+- **Trade-history doc inconsistencies** (read 2026-12-06): the table describes `price` as "current price" and `entry_price` as "price at which the trade executed", but the worked example (`close_short`, amount 0.1, price 1.1904, entry 1.176247, pnl -0.001415) only reconciles if `price` is the fill price and `entry_price` the position's average entry. The event_type table also swaps maker/taker in one place, and the example URL points at `/positions/history`. PvP uses `price` as the fill price and recomputes PnL itself.
+- Whether `pnl` is net of `fee` is **unverified**; PvP recomputes realized PnL from fills and subtracts `fee` once.
 - WebSocket host and full channel list were not read (page blocked). **Unverified.**
 - Rate limits and API config keys exist (`/account/api_keys/*`, up to 5 per account) ([docs] rate-limits/api-config-keys).
 
-## 5. Other venues used by Carry
+## 5. Other venues used by Motion xyz
 
 | Venue | Endpoint | Interval | Status |
 |---|---|---|---|

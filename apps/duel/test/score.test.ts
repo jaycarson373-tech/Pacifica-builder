@@ -25,12 +25,12 @@ describe("filterDuelTrades", () => {
   it("keeps in-window fills with our code or no code, drops other codes", () => {
     const trades = [
       t("open_long", 1, 100, 5),
-      t("open_long", 1, 100, 50, { builderCode: "FATHOM" }),
-      t("open_long", 1, 100, 60, { builderCode: "fathom" }),
+      t("open_long", 1, 100, 50, { builderCode: "PVP" }),
+      t("open_long", 1, 100, 60, { builderCode: "pvp" }),
       t("open_long", 1, 100, 70, { builderCode: "OTHER" }),
       t("open_long", 1, 100, 500),
     ];
-    const kept = filterDuelTrades(trades, { start: 10, end: 100, builderCode: "FATHOM" });
+    const kept = filterDuelTrades(trades, { start: 10, end: 100, builderCode: "PVP" });
     expect(kept.map((x) => x.createdAt)).toEqual([50, 60]);
   });
 });
@@ -141,12 +141,12 @@ describe("pacifica signing message", () => {
   });
   it("puts the builder code inside signed data and flattens the request body", () => {
     const header = { type: "create_market_order", timestamp: 1748970123456, expiry_window: 5000 };
-    const data = marketOrderData({ symbol: "BTC", side: "bid", amount: "0.1", slippagePercent: "0.5", reduceOnly: false, clientOrderId: "id-1", builderCode: "FATHOM" });
+    const data = marketOrderData({ symbol: "BTC", side: "bid", amount: "0.1", slippagePercent: "0.5", reduceOnly: false, clientOrderId: "id-1", builderCode: "PVP" });
     expect(signingMessage(header, data)).toBe(
-      '{"data":{"amount":"0.1","builder_code":"FATHOM","client_order_id":"id-1","reduce_only":false,"side":"bid","slippage_percent":"0.5","symbol":"BTC"},"expiry_window":5000,"timestamp":1748970123456,"type":"create_market_order"}',
+      '{"data":{"amount":"0.1","builder_code":"PVP","client_order_id":"id-1","reduce_only":false,"side":"bid","slippage_percent":"0.5","symbol":"BTC"},"expiry_window":5000,"timestamp":1748970123456,"type":"create_market_order"}',
     );
     const body = requestBody("ACC", "SIG", header, data);
-    expect(body).toMatchObject({ account: "ACC", agent_wallet: null, signature: "SIG", builder_code: "FATHOM", expiry_window: 5000 });
+    expect(body).toMatchObject({ account: "ACC", agent_wallet: null, signature: "SIG", builder_code: "PVP", expiry_window: 5000 });
     expect("type" in body).toBe(false);
     expect("data" in body).toBe(false);
   });

@@ -61,7 +61,7 @@ export default async function Page() {
 }`}</pre>
         </section>
       </main>
-      <SuiteFooter builderCode={e.BUILDER_CODE} links={links} />
+      <SuiteFooter current="mm" builderCode={e.BUILDER_CODE} links={links} />
     </>
   );
 }

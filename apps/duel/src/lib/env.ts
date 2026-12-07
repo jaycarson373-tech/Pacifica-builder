@@ -11,7 +11,7 @@ const num = (d: number) =>
     .transform((v) => (v === undefined || v === "" || !Number.isFinite(Number(v)) ? d : Number(v)));
 
 const Env = z.object({
-  BUILDER_CODE: z.string().regex(/^[A-Za-z0-9]{3,16}$/, "Pacifica builder codes are 3-16 alphanumeric characters").default("FATHOM"),
+  BUILDER_CODE: z.string().regex(/^[A-Za-z0-9]{3,16}$/, "Pacifica builder codes are 3-16 alphanumeric characters").default("PVP"),
   BUILDER_FEE_RATE: z.string().regex(/^0?\.\d+$/).default("0.0002"),
   /** Max fee rate we ask users to approve. Must be >= BUILDER_FEE_RATE. */
   BUILDER_MAX_FEE_RATE: z.string().regex(/^0?\.\d+$/).default("0.0005"),
@@ -23,11 +23,11 @@ const Env = z.object({
   DUEL_TRADE_TICKET_ENABLED: bool,
   MIN_DUEL_VOLUME_USD: num(1_000),
   DUEL_TOKEN_MINT: z.string().regex(/^[1-9A-HJ-NP-Za-km-z]{32,44}$/).optional(),
-  DUEL_TOKEN_SYMBOL: z.string().max(12).default("FATHOM"),
+  DUEL_TOKEN_SYMBOL: z.string().max(12).default("PVP"),
   HELIUS_API_KEY: z.string().min(8).optional(),
   /** "minTokens:multiplier,..." ascending. */
   HOLDER_BONUS_TIERS: z.string().default("100000:1.1,1000000:1.25,10000000:1.5"),
-  IP_HASH_SALT: z.string().default("fathom-duel"),
+  IP_HASH_SALT: z.string().default("pvp"),
   SUITE_HUB_URL: z.string().optional(),
   SUITE_DUEL_URL: z.string().optional(),
   SUITE_MM_URL: z.string().optional(),

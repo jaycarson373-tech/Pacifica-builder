@@ -1,4 +1,4 @@
--- Fathom suite schema. Run once in the Supabase SQL editor (or `supabase db push`).
+-- Schema shared by PvP (apps/duel) and Wave Finance (apps/mm). Run once in the Supabase SQL editor (or `supabase db push`).
 -- All access is server-side with the service-role key; RLS is on with no public policies,
 -- so the anon key can read nothing.
 
@@ -51,7 +51,7 @@ create table if not exists public.duel_stake_audit (
   created_at       timestamptz not null default now()
 );
 
--- ============ Maker ============
+-- ============ Wave Finance ============
 
 create table if not exists public.fsvzo_signals (
   symbol      text not null,
