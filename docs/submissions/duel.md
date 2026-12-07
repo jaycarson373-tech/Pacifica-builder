@@ -34,7 +34,9 @@ on Pacifica, and a naive version is easy to game (self-duels, two accounts tradi
    `approve_builder_code` with our code and a max fee rate (`BUILDER_MAX_FEE_RATE`).
 2. **Trade:** the ticket builds `create_market_order` requests with `builder_code` inside the signed `data`,
    the wallet signs the sorted compact JSON, and a thin relay forwards it. The relay refuses any order whose
-   `builder_code` is not ours, and it holds no keys.
+   `builder_code` is not ours, and it holds no keys. Every market order needs a UUID `client_order_id`
+   (inside the signed data); the relay writes an `order_audit` row keyed by it before forwarding and refuses a
+   reused key, so a retry can never fill twice.
 3. **Score:** only fills carrying the code count (`/trades/history?builder_code=` plus a row-level check), so
    every duel is, by construction, Pacifica volume attributed to the builder code.
 
