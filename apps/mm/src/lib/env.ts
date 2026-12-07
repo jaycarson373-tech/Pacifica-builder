@@ -20,7 +20,7 @@ const Env = z.object({
   TV_WEBHOOK_SECRET: z.string().min(16).optional(),
   FSVZO_STALE_BARS: num(3),
   ANTHROPIC_API_KEY: z.string().min(20).optional(),
-  ANTHROPIC_MODEL: z.string().default("claude-sonnet-4-5"),
+  ANTHROPIC_MODEL: z.string().default("claude-sonnet-5-5"),
   SUPABASE_URL: z.string().url().optional(),
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(20).optional(),
   /** 32+ chars. Required to store agent keys server-side (AES-256-GCM). */
